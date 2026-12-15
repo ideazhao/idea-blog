@@ -6,7 +6,7 @@
   <link href="/atom.xml" rel="self"/>
   
   <link href="https://ideazhao.com/"/>
-  <updated>2026-12-07T08:31:56.510Z</updated>
+  <updated>2026-12-15T01:46:02.045Z</updated>
   <id>https://ideazhao.com/</id>
   
   <author>
@@ -15,6 +15,34 @@
   </author>
   
   <generator uri="http://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>FDE：不同背景的人怎样转型？</title>
+    <link href="https://ideazhao.com/2026/12/15/fde_three/"/>
+    <id>https://ideazhao.com/2026/12/15/fde_three/</id>
+    <published>2026-12-14T16:00:00.000Z</published>
+    <updated>2026-12-15T01:46:02.045Z</updated>
+    
+    <content type="html"><![CDATA[<blockquote><p>理解一个职业最好的方式，是看从业者的一天如何度过。</p></blockquote><h2 id="小林的一天"><a href="#小林的一天" class="headerlink" title="小林的一天"></a>小林的一天</h2><p>小林是某AI公司的FDE，最近三个月，她每周有四天在一家大型保险公司的办公楼里，工位就在理赔部门旁边。</p><p><strong>上午九点半</strong>。她没有写代码，而是搬把椅子坐在一位理赔员身后，看对方处理案件。</p><p>理赔员要在三个系统之间来回切换，逐一核对车祸照片、维修单、保单条款，处理一单平均要40分钟。</p><p>小林注意到一个细节：这位理赔员把很多时间花在从扫描件里找关键数字上——这正是AI擅长的事。</p><p><strong>上午十一点</strong>。她和理赔部门主管开会。主管想要的是“一个能自动审核所有案件的AI”。</p><p>小林凭经验判断这一步迈得太大：即便错误率再低，全自动拒赔一旦出错，后果也会是投诉甚至诉讼。</p><p>她用了30分钟，把目标改成“AI预读材料、抽取关键信息、给出建议，人做最终决定”，先解决40分钟里最耗时的那20分钟。</p><p><strong>下午</strong>。她开始写代码。</p><p>用公司的模型接口搭一个原型：上传理赔材料包，自动抽取车牌号、维修金额、保单编号，标出前后矛盾的地方。</p><p>保险公司的数据不能离开内网，她在客户的服务器环境里部署。</p><p>对方的核心系统是十几年前的架构，没有现成接口，她写了个转换层把数据翻译过来。</p><p><strong>傍晚六点</strong>。原型交给三位理赔员试用。</p><p>其中有两位觉得好用，一位指出抽取的维修金额经常出错——因为很多维修单是手写的。</p><p>小林把这个案例记了下来。手写单据识别，这是要反馈给总部产品团队的真实需求，任何内部测试都感知不到这种来自一线的炮火。</p><p><strong>晚上</strong>。她在公司内部系统里写了两份东西：给客户的进度纪要和给总部的产品反馈。后者可能比前者更有价值——全世界的保险公司都有手写单据，解决了这一家的问题，产品就离服务整个行业近了一步。</p><h2 id="项目的一年"><a href="#项目的一年" class="headerlink" title="项目的一年"></a>项目的一年</h2><p>FDE也是按项目走的，只了解个人还不够，要对项目整体有把控。</p><p>下面是一个典型FDE项目的节奏，它的价值在于校准预期。</p><p>第0到2周｜<strong>潜伏期</strong></p><p>什么都不建。这段时间用来看、问，摸清楚谁在做什么、谁说了算、上一个项目为什么失败，急于动手通常会在后期付出代价。</p><p>第3到6周｜<strong>首个Demo</strong></p><p>用最低的成本证明一件事：这条路走得通。</p><p>这个阶段的代码是一次性的，作用不只是验证技术，更重要的是换取信任和更多的访问权限。</p><p>第7到16周｜<strong>生产化</strong></p><p>最枯燥也最漫长的阶段。</p><p>数据打通、权限对齐、评测集建设、准确率一个百分点一个百分点地爬升、异常情况一个一个地补。</p><p>这个阶段外部看不到什么进展，客户的耐心开始接受考验，需要靠有节奏的沟通撑住。</p><p>第17到30周｜<strong>采用期</strong></p><p>真正的难关。系统能用了，但用不用是另一回事。</p><p>这个阶段的工作看起来不像工程师该做的：陪着用、找冠军用户、改界面入口、争取把它写进部门的操作规范。</p><p>第31周以后｜<strong>沉淀与撤出</strong></p><p>把定制沉淀成产品能力，把运维交接给客户或本地团队，把项目经验写成可复用的文档。</p><p><strong>FDE最终的成功标志，是自己能体面地撤出来。</strong></p><h2 id="需要的能力"><a href="#需要的能力" class="headerlink" title="需要的能力"></a>需要的能力</h2><p>一位FDE真正用于敲代码的时间只占三成，剩下的时间都用于观察、访谈、开会、写文档、演示和沟通。</p><p>刚转型的工程师常常为此焦虑，觉得自己在“浪费时间”，但实际情况是，<strong>代码实现反而是相对不重要的事情</strong>。</p><p>在AI落地这件事上，代码解决的是“怎么做”，而项目的成败大多取决于“<strong>做什么</strong>”和“<strong>谁来用</strong>”，后面两个问题只能通过沟通得到答案。</p><p>总结来说，FDE要做好如下三种连接。</p><p><strong>技术方与业务方</strong>。业务方说的是行业语言，技术方说的是系统语言，如果没有人做好翻译工作，会造成鸡同鸭讲的局面。</p><p><strong>总部与客户</strong>。客户希望一切按自己的流程定制，总部希望产品保持通用。FDE夹在中间，既不能全盘答应客户（会拖垮产品），也不能一味回绝（会失去客户）。</p><p><strong>当下与未来</strong>。客户要的是这个月立竿见影的效果，公司要的是可复用的能力。FDE需要在满足眼前需求的同时，判断哪些东西值得沉淀。</p><h2 id="不同背景的短板"><a href="#不同背景的短板" class="headerlink" title="不同背景的短板"></a>不同背景的短板</h2><p><strong>工程师出身</strong>，AI技术和交付能力通常没问题，短板集中在沟通连接和业务理解。典型表现是：能把方案讲得很清楚，但讲的是自己关心的部分；访谈时习惯用封闭式问题验证自己的假设，而不是用开放式问题去发现新信息。</p><p><strong>顾问和售前出身</strong>，沟通连接和业务理解是强项，短板在AI技术和项目交付。典型表现是：能给出漂亮的方案，但对“这件事到底能不能做到、要花多少钱”缺乏判断，容易在客户面前承诺过头。</p><p><strong>新人</strong>，五项能力都在初级水平，优势是没有旧习惯。最需要警惕的是把技术能力当成唯一的成长方向，因为它是最容易衡量也最容易获得正反馈的一项。</p><p>有了本文的介绍，相信大家对FDE的工作内容，自身定位和短板都能有一定了解，这样就可以有的放矢，针对性做补充，来完成职业转型了。</p>]]></content>
+    
+    <summary type="html">
+    
+      
+      
+        &lt;blockquote&gt;
+&lt;p&gt;理解一个职业最好的方式，是看从业者的一天如何度过。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;小林的一天&quot;&gt;&lt;a href=&quot;#小林的一天&quot; class=&quot;headerlink&quot; title=&quot;小林的一天&quot;&gt;&lt;/a&gt;小林的一天&lt;/h2&gt;&lt;
+      
+    
+    </summary>
+    
+      <category term="说书匠" scheme="https://ideazhao.com/categories/%E8%AF%B4%E4%B9%A6%E5%8C%A0/"/>
+    
+    
+      <category term="书籍" scheme="https://ideazhao.com/tags/%E4%B9%A6%E7%B1%8D/"/>
+    
+  </entry>
   
   <entry>
     <title>FDE的使命：将AI战力转化为公司业绩</title>
@@ -50,7 +78,7 @@
     <link href="https://ideazhao.com/2026/11/24/fde_one/"/>
     <id>https://ideazhao.com/2026/11/24/fde_one/</id>
     <published>2026-11-23T16:00:00.000Z</published>
-    <updated>2026-11-24T10:31:18.242Z</updated>
+    <updated>2026-12-15T01:47:47.614Z</updated>
     
     <content type="html"><![CDATA[<blockquote><p>不是科学家，不是销售，是连接者。</p></blockquote><p>“AI是否会替代我？”，这是眼下各行各业的从业者都忌惮的问题。</p><p>刚刚，AI又解决了黎曼猜想，曾经的数学短板也不存在了。</p><p>很多人知道，AI可以写文案，可以生图、生视频，除此之外，<strong>我们还能做什么</strong>？</p><p>最近两年如果你有求职，可能会碰上一个陌生的职位名称：Forward Deployed Engineer，译作“<strong>前沿部署工程师</strong>”，简称FDE。</p><p>OpenAI、谷歌、微软，还有国内的字节跳动、阿里云、腾讯云——全球最有钱也最挑人的科技公司都在抢这一类人。</p><p>最近一年，相关职位的发布量增长了约800%，它要的不是最顶尖的算法科学家，不是能言善辩的销售人员，而是站在<strong>技术和现实之间</strong>，连接二者的人。</p><h2 id="诞生背景"><a href="#诞生背景" class="headerlink" title="诞生背景"></a>诞生背景</h2><p>转折点在2023年之后，生成式AI大爆发，几乎所有大企业都启动了AI试点，然后这些公司集体撞上了同一堵墙——<strong>模型很聪明，演示很惊艳，可就是用不起来</strong>。</p><p>AI的能力已经过剩，而把能力兑换成价值的人手严重不足。</p><p>传统的软件分工：产品经理定需求，工程师写代码，销售人员签合同，实施顾问装系统，客服接电话。</p><p>这条流水线有个隐含的前提——需求是可以被提前说清楚的。而AI项目最难的地方恰恰在于，需求说不清楚。</p><p>于是在AI应用落地的流水线上出现了一个<strong>无人认领的空当</strong>：同时看得懂业务现场和技术边界，还得当场把东西做出来给客户看的角色。这个空当，正是FDE所在的位置。</p><h2 id="四类障碍"><a href="#四类障碍" class="headerlink" title="四类障碍"></a>四类障碍</h2><p>想象你买了一套毛坯房，又在家居商场里一口气配齐了顶级家电和智能家居，销售员拍着胸脯说，“这套系统能让您的生活彻底改变”。</p><p>所有商品如期送到，堆在客厅里。然后呢？</p><p>产品很好，但你要把它们一个个安装、连接、归置好，需要花费很大成本，或许你根本做不到。</p><p>放在AI应用的场景里，就是如下四类障碍：</p><p><strong>环境不兼容</strong>：旧系统没接口，数据不能出内网。</p><p><strong>流程不匹配</strong>：AI给了结果，但工作流没变。</p><p><strong>人不会用</strong>：培训过，但没人真正用起来。</p><p><strong>没人负责</strong>：上线即失联，找不到人。</p><p>这四类障碍，只有第一类算得上纯技术问题，剩下三类，再强的模型也解决不了。</p><h2 id="三层意思"><a href="#三层意思" class="headerlink" title="三层意思"></a>三层意思</h2><p>FDE的三个元素分拆来看，可以有如下解读：</p><p><strong>前沿</strong>（Forward），借自军事用语。军队里有“前沿部署”的说法，指驻扎在离前线最近位置的部队。对科技公司来说，前线就是客户的办公室、车间、诊室、教室——技术真正要发挥作用的地方。FDE不在总部写代码，他们常年泡在那些地方。</p><p><strong>部署</strong>（Deployed），在软件行业本来指把程序安装到实际运行的环境里。但FDE的部署远不止安装：理解业务、打通数据、绕开旧系统、说服犹豫的员工，直到技术产生看得见的效果，都算在“部署”这两个字里。</p><p><strong>工程师</strong>（Engineer），这是FDE和传统售前顾问、客户经理最大的区别。FDE自己写代码。他们不是画方案讲PPT的人，而是当场把方案做出来的人。一句话概括：FDE是“懂技术的人”和“有问题的人”之间的那座桥，而且这座桥自己会施工。</p><h2 id="核心价值"><a href="#核心价值" class="headerlink" title="核心价值"></a>核心价值</h2><p>它的核心价值分别对应三类读者最关心的问题。</p><p>对<strong>客户</strong>，FDE交付的是结果，不是软件。项目成功的定义从“系统上线”变成“业务指标发生变化”。这对客户是好事，对供应商是压力，对整个行业是一次矫正。</p><p>对<strong>公司</strong>，FDE是伸向真实世界的传感器。产品经理坐在总部想象用户需求，FDE每天直面真实需求。</p><p>对<strong>个人</strong>，FDE是少数能同时积累三种资产的岗位。技术资产、行业资产、商业资产，通常需要三段不同的职业经历才能凑齐，而这个岗位把它们压缩在了同一段时间里。</p><p>表面上是一种职业，实际上是一套能力：如何让一项新技术在充满约束的真实环境里产生价值。这套能力不因职位名称而存在，你可能永远不会拿到写着FDE的工牌，但只要你在自己的组织里做过“把新工具真正推广开”这件事，其实就是同一件事。</p><p>本系列文章将全网唯一系统介绍FDE内容和养成之路，敬请期待~</p>]]></content>
     
@@ -68,10 +96,10 @@
     
     </summary>
     
-      <category term="思考" scheme="https://ideazhao.com/categories/%E6%80%9D%E8%80%83/"/>
+      <category term="说书匠" scheme="https://ideazhao.com/categories/%E8%AF%B4%E4%B9%A6%E5%8C%A0/"/>
     
     
-      <category term="思考" scheme="https://ideazhao.com/tags/%E6%80%9D%E8%80%83/"/>
+      <category term="书籍" scheme="https://ideazhao.com/tags/%E4%B9%A6%E7%B1%8D/"/>
     
   </entry>
   
@@ -560,35 +588,6 @@
 &lt;p&gt;每个系列一本前端好书，帮你轻松学重点。&lt;/p&gt;
 &lt;p&gt;本系列来自上海交通大学硕士，华为高级算法工程师 &lt;strong&gt;靳宇栋&lt;/strong&gt; 的 &lt;strong&gt;《Hello，算法》&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;截至本文编辑时，hello-a
-      
-    
-    </summary>
-    
-      <category term="说书匠" scheme="https://ideazhao.com/categories/%E8%AF%B4%E4%B9%A6%E5%8C%A0/"/>
-    
-    
-      <category term="书籍" scheme="https://ideazhao.com/tags/%E4%B9%A6%E7%B1%8D/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Hello 算法：以“快”著称的哈希</title>
-    <link href="https://ideazhao.com/2025/12/15/hello_algo_two/"/>
-    <id>https://ideazhao.com/2025/12/15/hello_algo_two/</id>
-    <published>2025-12-14T16:00:00.000Z</published>
-    <updated>2026-09-06T13:33:18.886Z</updated>
-    
-    <content type="html"><![CDATA[<blockquote><p>每个系列一本前端好书，帮你轻松学重点。</p><p>本系列来自上海交通大学硕士，华为高级算法工程师 <strong>靳宇栋</strong> 的 <strong>《Hello，算法》</strong></p></blockquote><p>你一定不止一次开始学算法，然而，因为很多人都会有的“知难而退”和“持久性差”，每次都半途而废，有些算法就因为排在了学习计划中靠后的位置，从来不曾触碰过，既不知道是什么，也不知道可以用来干什么。</p><p>本篇文章开始，小匠会带大家一起，用最少的时间，揭开常见“高级”算法的神秘面纱。</p><h2 id="什么是“哈希”？"><a href="#什么是“哈希”？" class="headerlink" title="什么是“哈希”？"></a>什么是“哈希”？</h2><p>哈希，从萌芽时期到现在已有70多年历史，音译自“hash”，原意是“切碎并搅拌”。即将一个任意长度的输入（<strong>键</strong>），通过特定的算法（<strong>切碎并搅拌</strong>），转换成一个固定长度的、看似随机的输出（<strong>哈希值</strong>） 。</p><p>听起来很玄乎，实际想做的，就是能够像数组一样，实现对数据的快速访问，且键可以是非整型数字。</p><p><img src="https://p9-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/a16efe48a09448dabd3ae27b6b2dc8a4~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg54G15oSfX19pZGVh:q75.awebp?rk3s=f64ab15b&amp;x-expires=1788733440&amp;x-signature=uxgcMES04Wk36VCPOwf690rs6AU%3D" alt="微信图片\_2025-12-14\_175842\_460.jpg"></p><p>那么在编程语言中，是否包含了这种数据结构呢，答案是：有。</p><p>JavaScript的早期版本是没有的，ES6后才加入，它就是<strong>Map</strong>。</p><h2 id="Map"><a href="#Map" class="headerlink" title="Map"></a>Map</h2><p>Map大家并不陌生，常用来存储键值对，就像这样：</p><pre><code>/* 初始化 */const map = new Map();// 添加键值对 (key, value)map.set(12836, &apos;小哈&apos;);map.set(15937, &apos;小啰&apos;);// 根据 key 做查询let name = map.get(15937);// 删除map.delete(12836);</code></pre><p>看起来并不复杂，而且如果只是存储键值对，还可以用Object，甚至更“方便”。</p><p>那为什么要多创造出来一种数据结构，它们的区别是什么？</p><p>Object，意为对象，面向对象编程的精髓是将数据做<strong>抽象</strong>，定义它所具备的<strong>属性</strong>和<strong>能力</strong>。</p><p>Map，意为映射，主要用于<strong>存储、查找</strong>数据，单从这点就很容易区分了。</p><p>同时，Map有专门的增、删、迭代方法，且严格按照插入顺序迭代。</p><p>此外，Object的优化倾向是静态存储和快速访问。Map的优化倾向是频繁增删。</p><p>这样对比下来，它们的特点和应用场景差异还是挺大的。</p><p>接下来，深入介绍一下哈希表有哪些特点、用途和痛点。</p><h2 id="用数组实现哈希"><a href="#用数组实现哈希" class="headerlink" title="用数组实现哈希"></a>用数组实现哈希</h2><p>了解一种数据结构的最佳途径就是亲手实现它。</p><p>通常，笔者在这个节点都会比较慌：一来不知从何下手，二来涉及逻辑细节就发懵。</p><p>但这次不用慌，我们只看最简的“<strong>数组实现</strong>”。</p><p><img src="https://p9-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/c8f00b224b2a483195afb1896e9bf757~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg54G15oSfX19pZGVh:q75.awebp?rk3s=f64ab15b&amp;x-expires=1788733440&amp;x-signature=5w8kCxRTiAF1qUfeyLPZATSDc%2Bk%3D" alt="微信图片\_2025-12-14\_181201\_100.png"></p><h4 id="映射关系的建立"><a href="#映射关系的建立" class="headerlink" title="映射关系的建立"></a>映射关系的建立</h4><p>我们知道，数组本身自带索引位，本书作者将这些索引位称为“桶”（bucket），你想叫别的也行，本质就是<strong>容器</strong>。</p><p>每个桶可存储一个键值对（记住这里的“一个”），因此，查询操作就是找到 key 对应的桶，并在桶中获取 value 。</p><p>前面提到，哈希表需要实现的是“非整型数字”作为 key，既然要放弃天然的数字索引，兼容其他类型，如何基于 key 定位对应的桶呢？这就要涉及它的核心能力—<strong>哈希函数</strong>（hash function）。</p><blockquote><p>哈希函数的作用是<strong>将一个较大的输入空间映射到一个较小的输出空间</strong>。</p><p>为什么这么做？因为哈希表的输入是不确定的，但能使用的存储空间是有限的。</p></blockquote><p>本次实现中，输入一个 key ，哈希函数的计算过程有两步：</p><ul><li><p>通过哈希算法 hash() 计算得到哈希值。</p></li><li><p>将哈希值对桶数量（数组长度）capacity 取模，从而获取该 key 对应的桶（数组索引）index</p><p>index = hash(key) % capacity</p></li></ul><p>随后，就可以利用 index 在哈希表中访问对应的桶，从而获取 value 。</p><p>实现逻辑如下。</p><p>准备好一个创建键值对的类：</p><pre><code>/* 键值对 Number -&gt; String */class Pair {    constructor(key, val) {        this.key = key;        this.val = val;    }}</code></pre><p>创建哈希类：</p><pre><code>/* 基于数组实现的哈希表 */class ArrayHashMap {    #buckets;    constructor() {        // 初始化数组，包含 100 个桶        this.#buckets = new Array(100).fill(null);    }}</code></pre><p>计算 value 的哈希函数：</p><pre><code>/* 哈希函数 */   #hashFunc(key) {       return key % 100;   }</code></pre><p>增、删、查方法：</p><pre><code>/* 查询操作 */get(key) {    let index = this.#hashFunc(key);    let pair = this.#buckets[index];    if (pair === null) return null;    return pair.val;}/* 添加操作 */set(key, val) {    let index = this.#hashFunc(key);    this.#buckets[index] = new Pair(key, val);}/* 删除操作 */delete(key) {    let index = this.#hashFunc(key);    // 置为 null ，代表删除    this.#buckets[index] = null;}</code></pre><p>遍历方法：</p><pre><code>/* 获取所有键值对 */entries() {    let arr = [];    for (let i = 0; i &lt; this.#buckets.length; i++) {        if (this.#buckets[i]) {            arr.push(this.#buckets[i]);        }    }    return arr;}/* 获取所有键 */keys() {    let arr = [];    for (let i = 0; i &lt; this.#buckets.length; i++) {        if (this.#buckets[i]) {            arr.push(this.#buckets[i].key);        }    }    return arr;}/* 获取所有值 */values() {    let arr = [];    for (let i = 0; i &lt; this.#buckets.length; i++) {        if (this.#buckets[i]) {            arr.push(this.#buckets[i].val);        }    }    return arr;}</code></pre><p>整体比较容易理解，一个是基于哈希函数的value计算，一个是数组遍历。</p><p>可以看出，哈希函数是整个过程的关键点，但，也是“痛点”。</p><h2 id="哈希的痛"><a href="#哈希的痛" class="headerlink" title="哈希的痛"></a>哈希的痛</h2><p>在哈希表中，键的存储不是挨个放的，是经过哈希函数计算得来。</p><p>前面提到，哈希表的输入远大于输出，且一个key对应的位置只存放一个value，那么有可能发生什么情况？</p><p>不同的 key 经过计算落到了同一个位置上，就与预期相违背了，这种情况称作“<strong>哈希冲突</strong>”。</p><p><img src="https://p9-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/00cbdf08dd4c4972bc4dd3a582df0b39~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg54G15oSfX19pZGVh:q75.awebp?rk3s=f64ab15b&amp;x-expires=1788733440&amp;x-signature=2ioa9yW3keXrGvvHowdOQxiQyA0%3D" alt="微信图片\_2025-12-14\_181639\_311.png"></p><p>产生冲突后，会对操作产生直接影响，哈希表的优势就大打折扣。怎么办？</p><p>比较容易想到的是，哈希表容量越大，不同 key得到同一个结果的概率就越低，冲突就越少，所以，可以通过扩容来减少冲突。</p><p>但是这种方法不提倡轻易使用，因为哈希表扩容需要进行大量的数据搬运与值计算，效率太低。</p><p>需要采取一些策略来弥补效率上的损失：</p><p>1、仅在必要的时候进行扩容。</p><p>2、改良数据结构，使哈希表在出现冲突时仍能正常工作。</p><p>问题来了，什么是必要的时候？</p><h4 id="负载因子与动态扩容"><a href="#负载因子与动态扩容" class="headerlink" title="负载因子与动态扩容"></a>负载因子与动态扩容</h4><p>负载因子（load factor）的定义为哈希表的元素数量除以桶数量，用于衡量哈希冲突的<strong>严重程度</strong>。</p><p>简单理解：当负载因子超过某个阈值（通常是 0.5 到 0.8 之间），表示哈希表要“<strong>超重</strong>”了，需要创建一个更大的哈希表（通常是当前大小的 2 倍），然后重新插入所有现有的键值对，这个过程称为 <strong>“重哈希”</strong> 。</p><p>这种方式相比“立即扩容”进行了一定的优化，不过结果还是造成了内存占用的增加。 那有没有可以不扩容，原地优化的方法？</p><h4 id="链式地址与开放寻址"><a href="#链式地址与开放寻址" class="headerlink" title="链式地址与开放寻址"></a>链式地址与开放寻址</h4><p>听起来高大上，其实简单，想想日常，我们有东西要存到柜子里，但柜子不是空的，怎么办？</p><p>1、放得下就继续放，一个柜子塞多个</p><p>2、从它旁边再找一个空柜子</p><p><strong>链式地址</strong>对应方法1，将原本一个位置只存储一个值的方式，改为一个地址存储一串值，即一个“链表”。</p><p><strong>开放寻址</strong>对应方法2，不引入新的数据结构，而是开放整个存储空间，发现冲突后重新找一个能存放的地址。</p><p>这两种方案都有多种实现策略，但它们也不是完美的，有各自的优缺点，同时，它们的存在是为了保证哈希表在<strong>发生冲突时仍正常工作</strong>，其实是“绕开”了问题，而不是解决问题。</p><p>那么，怎样能解决？</p><h2 id="哈希算法"><a href="#哈希算法" class="headerlink" title="哈希算法"></a>哈希算法</h2><p>既然冲突的来源是“计算”，解决问题的根本也就是“计算”。</p><p>优秀的哈希算法，应具备以下特点：</p><ul><li><strong>确定性</strong>：相同的输入始终产生相同的输出。</li><li><strong>效率高</strong>：计算过程足够快，开销足够小。</li><li><strong>均匀分布</strong>：键值对尽可能地均匀分布。</li></ul><p>在实际中，我们通常不会自己再开发一套哈希算法，而是用一些标准算法，例如 MD5、SHA-1、SHA-2 和 SHA-3 等。它们可以将任意长度的输入数据映射到恒定长度的哈希值。</p><p>MD5 常用于校验文件完整性，比如软件安装包的哈希值；SHA-2 常用于安全应用与协议，比如生成数字签名；Git使用SHA-1哈希来唯一标识每一次提交。</p><p>近一个世纪以来，研发人员都在对哈希算法进行不断地升级优化，要么提升性能，要么提升安全性，那么编程语言都是怎么选择的呢。</p><h2 id="编程语言的选择"><a href="#编程语言的选择" class="headerlink" title="编程语言的选择"></a>编程语言的选择</h2><p>各种编程语言采取了不同的哈希表实现策略。</p><ul><li>Python 采用开放寻址。字典 <code>dict</code> 使用伪随机数进行探测。</li><li>Java 采用链式地址。当 <code>HashMap</code> 内数组长度达到 64 且链表长度达到 8 时，链表会转换为红黑树以提升查找性能。</li><li>Go 采用链式地址。规定每个桶最多存储 8 个键值对，超出容量则连接一个溢出桶；当溢出桶过多时，会执行一次特殊的等量扩容操作，以确保性能。</li><li>JavaScript 引擎 V8 中的 <code>Map</code> 并非使用简单的传统哈希表，而是使用了一个称为 <strong><code>OrderedHashMap</code></strong> 的数据结构。</li></ul><h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>越高级的算法，涉及的细节就越多，同时离实际应用场景也越近。</p><p>笔者本文所述尽量全面易懂，但不一定全部准确，需要注意，这是你学习哈希算法的起点，而不是终点，欢迎留言交流探讨。</p><p>更多好文第一时间接收，可关注公众号：“前端说书匠”</p>]]></content>
-    
-    <summary type="html">
-    
-      
-      
-        &lt;blockquote&gt;
-&lt;p&gt;每个系列一本前端好书，帮你轻松学重点。&lt;/p&gt;
-&lt;p&gt;本系列来自上海交通大学硕士，华为高级算法工程师 &lt;strong&gt;靳宇栋&lt;/strong&gt; 的 &lt;strong&gt;《Hello，算法》&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;你
       
     
     </summary>
