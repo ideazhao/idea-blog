@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang=zh>
+<head><meta name="generator" content="Hexo 3.9.0">
+  <meta charset="utf-8">
+  
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, minimal-ui">
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="Cache-Control" content="no-transform">
+  <meta http-equiv="Cache-Control" content="no-siteapp">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="format-detection" content="telephone=no,email=no,adress=no">
+  <!-- Color theme for statusbar -->
+  <meta name="theme-color" content="#000000">
+  <!-- 强制页面在当前窗口以独立页面显示,防止别人在框架里调用页面 -->
+  <meta http-equiv="window-target" content="_top">
+  
+  
+  
+  <title>FDE实战：你要懂哪些技术？（上） | 灵感之见</title>
+  <meta name="description" content="不需要深入理解，只需“够用”。  要做好FDE，你要懂得怎么把AI的能力和业务目标相结合，做到这一点，就需要对模型的相关工作机制有足够了解。 因涉及内容较多，分上、下两部分。 模型选型要做好选型，得知道大模型在做什么，但作为一名FDE，不需要过于深入，只需“够用”。 够用的理解是：大模型是一台在海量文本上训练出来的、概率性的续写机器。 给大模型一段文字，它会推测接下来最可能出现的内容，不是“查找">
+<meta name="keywords" content="书籍">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FDE实战：你要懂哪些技术？（上）">
+<meta property="og:url" content="https://ideazhao.com/2026/12/30/fde_five/index.html">
+<meta property="og:site_name" content="灵感之见">
+<meta property="og:description" content="不需要深入理解，只需“够用”。  要做好FDE，你要懂得怎么把AI的能力和业务目标相结合，做到这一点，就需要对模型的相关工作机制有足够了解。 因涉及内容较多，分上、下两部分。 模型选型要做好选型，得知道大模型在做什么，但作为一名FDE，不需要过于深入，只需“够用”。 够用的理解是：大模型是一台在海量文本上训练出来的、概率性的续写机器。 给大模型一段文字，它会推测接下来最可能出现的内容，不是“查找">
+<meta property="og:locale" content="zh-Hans">
+<meta property="og:updated_time" content="2026-12-30T10:46:27.289Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FDE实战：你要懂哪些技术？（上）">
+<meta name="twitter:description" content="不需要深入理解，只需“够用”。  要做好FDE，你要懂得怎么把AI的能力和业务目标相结合，做到这一点，就需要对模型的相关工作机制有足够了解。 因涉及内容较多，分上、下两部分。 模型选型要做好选型，得知道大模型在做什么，但作为一名FDE，不需要过于深入，只需“够用”。 够用的理解是：大模型是一台在海量文本上训练出来的、概率性的续写机器。 给大模型一段文字，它会推测接下来最可能出现的内容，不是“查找">
+  <!-- Canonical links -->
+  <link rel="canonical" href="https://ideazhao.com/2026/12/30/fde_five/">
+  
+    <link rel="alternate" href="/atom.xml" title="灵感之见" type="application/atom+xml">
+  
+  
+    <link rel="icon" href="./idea.png" type="image/x-icon">
+  
+  
+  
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BlogPosting","headline":"FDE实战：你要懂哪些技术？（上）","description":"不需要深入理解，只需“够用”。 要做好FDE，你要懂得怎么把 AI的能力 和 业务目标 相结合，做到这一点，就需要对模型的相关工作机制有足够了解。 因涉及内容较多，分上、下两部分。 模型选型 要做好选型，得知道大模型在做什么，但作为一名FDE，不需要过于深入，只需“够用”。 够用的理解是：大模型是一台在海量文本上训练出来的、概率性的 续写机器 。 给大模型一","datePublished":"2026-12-29T16:00:00.000Z","dateModified":"2026-12-30T10:46:27.289Z","mainEntityOfPage":{"@type":"WebPage","@id":"https://ideazhao.com/2026/12/30/fde_five/"},"author":{"@type":"Person","name":"灵感_idea"},"publisher":{"@type":"Organization","name":"灵感之见","logo":{"@type":"ImageObject","url":"https://ideazhao.com/images/idea.png"}},"url":"https://ideazhao.com/2026/12/30/fde_five/","inLanguage":"zh-Hans","keywords":"书籍"}
+  </script>
+  
+  <link rel="stylesheet" href="/css/style.css">
+  
+  
+  
+  
+</head>
+
+
+<body class="main-center" itemscope itemtype="http://schema.org/WebPage">
+  <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+  <div class="slimContent">
+    <div class="navbar-header">
+      
+      
+      <div class="profile-block text-center">
+        <a id="avatar" href="https://github.com/ideazhao" target="_blank">
+          <img class="img-circle img-rotate" src="/images/idea.png" width="200" height="200">
+        </a>
+        <h2 id="name" class="hidden-xs hidden-sm">灵感_idea</h2>
+        <h3 id="title" class="hidden-xs hidden-sm hidden-md">Web Developer &amp; Designer</h3>
+        <small id="location" class="text-muted hidden-xs hidden-sm"><i class="icon icon-map-marker"></i> Shenzhen, China</small>
+      </div>
+      
+      <div class="search" id="search-form-wrap">
+
+    <form class="search-form sidebar-form">
+        <div class="input-group">
+            <input type="text" class="search-form-input form-control" placeholder="Search" />
+            <span class="input-group-btn">
+                <button type="submit" class="search-form-submit btn btn-flat" onclick="return false;"><i class="icon icon-search"></i></button>
+            </span>
+        </div>
+    </form>
+    <div class="ins-search">
+  <div class="ins-search-mask"></div>
+  <div class="ins-search-container">
+    <div class="ins-input-wrapper">
+      <input type="text" class="ins-search-input" placeholder="Type something..." x-webkit-speech />
+      <button type="button" class="close ins-close ins-selectable" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+    </div>
+    <div class="ins-section-wrapper">
+      <div class="ins-section-container"></div>
+    </div>
+  </div>
+</div>
+
+
+</div>
+      <button class="navbar-toggle collapsed" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+    </div>
+    <nav id="main-navbar" class="collapse navbar-collapse" itemscope itemtype="http://schema.org/SiteNavigationElement" role="navigation">
+      <ul class="nav navbar-nav main-nav ">
+        
+        
+        <li class="menu-item menu-item-home">
+          <a href="/.">
+            
+            <i class="icon icon-home-fill"></i>
+            
+            <span class="menu-title">Home</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-archives">
+          <a href="/archives">
+            
+            <i class="icon icon-archives-fill"></i>
+            
+            <span class="menu-title">Archives</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-tags">
+          <a href="/tags">
+            
+            <i class="icon icon-tags"></i>
+            
+            <span class="menu-title">Tags</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-about">
+          <a href="/about">
+            
+            <i class="icon icon-cup-fill"></i>
+            
+            <span class="menu-title">About</span>
+          </a>
+        </li>
+        
+      </ul>
+      
+	
+    <ul class="social-links">
+    	
+        <li><a href="https://github.com/ideazhao" target="_blank" title="Github" data-toggle=tooltip data-placement=top><i class="icon icon-github"></i></a></li>
+        
+        <li><a href="http://weibo.com/ideazhao" target="_blank" title="Weibo" data-toggle=tooltip data-placement=top><i class="icon icon-weibo"></i></a></li>
+        
+        <li><a href="/atom.xml" target="_blank" title="Rss" data-toggle=tooltip data-placement=top><i class="icon icon-rss"></i></a></li>
+        
+    </ul>
+
+    </nav>
+  </div>
+</header>
+
+  
+    <aside class="sidebar" itemscope itemtype="http://schema.org/WPSideBar">
+  <div class="slimContent">
+    
+      <div class="widget">
+    <h3 class="widget-title">Board</h3>
+    <div class="widget-body">
+        <div id="board">
+            <div class="content">
+                <p>12年老博，慢工出细活</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+      
+  <div class="widget">
+    <h3 class="widget-title">Categories</h3>
+    <div class="widget-body">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/CSS/">CSS</a><span class="category-list-count">20</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/HTML/">HTML</a><span class="category-list-count">3</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/JavaScript/">JavaScript</a><span class="category-list-count">22</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/TypeScript/">TypeScript</a><span class="category-list-count">3</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/UI开发大观/">UI开发大观</a><span class="category-list-count">4</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/Vue3/">Vue3</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/分享交流/">分享交流</a><span class="category-list-count">7</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/前端面试/">前端面试</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/思考/">思考</a><span class="category-list-count">34</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/总结/">总结</a><span class="category-list-count">56</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/移动端/">移动端</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/算法/">算法</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/组件/">组件</a><span class="category-list-count">1</span><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="/categories/组件/Vue3/">Vue3</a><span class="category-list-count">1</span></li></ul></li><li class="category-list-item"><a class="category-list-link" href="/categories/经历/">经历</a><span class="category-list-count">6</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/设计/">设计</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/说书匠/">说书匠</a><span class="category-list-count">43</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/读后感/">读后感</a><span class="category-list-count">4</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/随笔/">随笔</a><span class="category-list-count">1</span></li></ul>
+    </div>
+  </div>
+
+
+    
+      
+  <div class="widget">
+    <h3 class="widget-title">Archive</h3>
+    <div class="widget-body">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026</a><span class="archive-list-count">22</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/">2025</a><span class="archive-list-count">12</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/">2024</a><span class="archive-list-count">10</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/">2022</a><span class="archive-list-count">10</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/">2021</a><span class="archive-list-count">19</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/">2020</a><span class="archive-list-count">19</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/">2019</a><span class="archive-list-count">24</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2018/">2018</a><span class="archive-list-count">21</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/">2017</a><span class="archive-list-count">9</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/">2016</a><span class="archive-list-count">20</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2015/">2015</a><span class="archive-list-count">18</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2014/">2014</a><span class="archive-list-count">23</span></li></ul>
+    </div>
+  </div>
+
+
+    
+      
+  <div class="widget">
+    <h3 class="widget-title">Recent Posts</h3>
+    <div class="widget-body">
+      <ul class="recent-post-list list-unstyled no-thumbnail">
+        
+          <li>
+            
+            <div class="item-inner">
+              <p class="item-category">
+                <a class="category-link" href="/categories/说书匠/">说书匠</a>
+              </p>
+              <p class="item-title">
+                <a href="/2026/12/30/fde_five/" class="title">FDE实战：你要懂哪些技术？（上）</a>
+              </p>
+              <p class="item-date">
+                <time datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
+              </p>
+            </div>
+          </li>
+          
+          <li>
+            
+            <div class="item-inner">
+              <p class="item-category">
+                <a class="category-link" href="/categories/说书匠/">说书匠</a>
+              </p>
+              <p class="item-title">
+                <a href="/2026/12/21/fde_four/" class="title">FDE实战：一个项目怎样落地？</a>
+              </p>
+              <p class="item-date">
+                <time datetime="2026-12-20T16:00:00.000Z" itemprop="datePublished">2026-12-21</time>
+              </p>
+            </div>
+          </li>
+          
+          <li>
+            
+            <div class="item-inner">
+              <p class="item-category">
+                <a class="category-link" href="/categories/说书匠/">说书匠</a>
+              </p>
+              <p class="item-title">
+                <a href="/2026/12/15/fde_three/" class="title">FDE：不同背景的人怎样转型？</a>
+              </p>
+              <p class="item-date">
+                <time datetime="2026-12-14T16:00:00.000Z" itemprop="datePublished">2026-12-15</time>
+              </p>
+            </div>
+          </li>
+          
+          <li>
+            
+            <div class="item-inner">
+              <p class="item-category">
+                <a class="category-link" href="/categories/说书匠/">说书匠</a>
+              </p>
+              <p class="item-title">
+                <a href="/2026/12/07/fde_two/" class="title">FDE的使命：将AI战力转化为公司业绩</a>
+              </p>
+              <p class="item-date">
+                <time datetime="2026-12-06T16:00:00.000Z" itemprop="datePublished">2026-12-07</time>
+              </p>
+            </div>
+          </li>
+          
+          <li>
+            
+            <div class="item-inner">
+              <p class="item-category">
+                <a class="category-link" href="/categories/说书匠/">说书匠</a>
+              </p>
+              <p class="item-title">
+                <a href="/2026/11/24/fde_one/" class="title">FDE：由AI催生的新职业，助你顺利转型</a>
+              </p>
+              <p class="item-date">
+                <time datetime="2026-11-23T16:00:00.000Z" itemprop="datePublished">2026-11-24</time>
+              </p>
+            </div>
+          </li>
+          
+      </ul>
+    </div>
+  </div>
+  
+
+    
+  </div>
+</aside>
+
+  
+  
+  <aside class="sidebar sidebar-toc collapse   in  " id="collapseToc" itemscope itemtype="http://schema.org/WPSideBar">
+  <div class="slimContent">
+    <nav id="toc" class="article-toc">
+      <h3 class="toc-title">Catalogue</h3>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#模型选型"><span class="toc-number">1.</span> <span class="toc-text">模型选型</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#典型表现"><span class="toc-number">1.0.1.</span> <span class="toc-text">典型表现</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#六个特性"><span class="toc-number">1.0.2.</span> <span class="toc-text">六个特性</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#选型维度"><span class="toc-number">1.0.3.</span> <span class="toc-text">选型维度</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#提示词：把业务写成文字"><span class="toc-number">2.</span> <span class="toc-text">提示词：把业务写成文字</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#组成部分"><span class="toc-number">2.0.1.</span> <span class="toc-text">组成部分</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#被高估的行为"><span class="toc-number">2.0.2.</span> <span class="toc-text">被高估的行为</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#RAG：用企业的知识思考"><span class="toc-number">3.</span> <span class="toc-text">RAG：用企业的知识思考</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#RAG的痛点"><span class="toc-number">3.0.1.</span> <span class="toc-text">RAG的痛点</span></a></li></ol></li></ol></li></ol>
+    </nav>
+  </div>
+</aside>
+
+<main class="main" role="main">
+  <div class="content">
+  <article id="post-fde_five" class="article article-type-post" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div class="article-header">
+      
+        
+  
+    <h1 class="article-title" itemprop="name">
+      FDE实战：你要懂哪些技术？（上）
+    </h1>
+  
+
+      
+      <div class="article-meta">
+        <span class="article-date">
+    <i class="icon icon-calendar-check"></i>
+	<a href="/2026/12/30/fde_five/" class="article-date">
+	  <time datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
+	</a>
+</span>
+        
+  <span class="article-category">
+    <i class="icon icon-folder"></i>
+    <a class="article-category-link" href="/categories/说书匠/">说书匠</a>
+  </span>
+
+        
+  <span class="article-tag">
+    <i class="icon icon-tags"></i>
+	<a class="article-tag-link" href="/tags/书籍/">书籍</a>
+  </span>
+
+
+        
+	<span class="article-read hidden-xs">
+	    <i class="icon icon-eye-fill" aria-hidden="true"></i>
+	    <span id="busuanzi_container_page_pv">
+			<span id="busuanzi_value_page_pv">0</span>
+		</span>
+	</span>
+
+
+        <span class="post-comment"><i class="icon icon-comment"></i> <a href="/2026/12/30/fde_five/#comments" class="article-comment-link">Comments</a></span>
+        
+      </div>
+    </div>
+    <div class="article-entry marked-body" itemprop="articleBody">
+      
+        <blockquote>
+<p>不需要深入理解，只需“够用”。</p>
+</blockquote>
+<p>要做好FDE，你要懂得怎么把<strong>AI的能力</strong>和<strong>业务目标</strong>相结合，做到这一点，就需要对模型的相关工作机制有足够了解。</p>
+<p>因涉及内容较多，分上、下两部分。</p>
+<h2 id="模型选型"><a href="#模型选型" class="headerlink" title="模型选型"></a>模型选型</h2><p>要做好选型，得知道大模型在做什么，但作为一名FDE，不需要过于深入，只需“够用”。</p>
+<p>够用的理解是：大模型是一台在海量文本上训练出来的、概率性的<strong>续写机器</strong>。</p>
+<p>给大模型一段文字，它会推测接下来最可能出现的内容，不是“<strong>查找</strong>”，也不是“<strong>思考</strong>”，而是在做一件类似“<strong>补全</strong>”的事。这能解释很多现象。</p>
+<h4 id="典型表现"><a href="#典型表现" class="headerlink" title="典型表现"></a>典型表现</h4><p><strong>胡说八道</strong>。因为它的目标是生成看起来合理的续写，而不是生成正确的内容。这个特性在业内叫幻觉。与其说是缺陷，不如说是这套机制的必然。</p>
+<p>擅长<strong>写作、总结、改写</strong>，不擅长精确计算和查证。前者本质上是文本的重新组织，而后者需要确定性的查找和运算。</p>
+<p><strong>资料越多、越相关</strong>，答案质量越高。因为它根据前文续写，前文里有正确答案时，续写出正确内容的概率就大。这就是检索增强生成的全部道理。</p>
+<h4 id="六个特性"><a href="#六个特性" class="headerlink" title="六个特性"></a>六个特性</h4><p><strong>概率性</strong>。同样的问题问两次，答案可能不一样。应对方式是降低随机性参数、固定提示词、对关键场景做多次采样取一致结果。</p>
+<p><strong>上下文依赖</strong>。它只能看到你这一次给它的内容。资料给得全，答案就好；资料里没有的，它会编。</p>
+<p><strong>无状态</strong>。它不记得上一次对话。所谓多轮对话，是把之前的内容重新发给它一遍。这意味着对话越长，成本越高，而且超过一定长度后早期内容会被挤掉。</p>
+<p><strong>对表述敏感</strong>。同一个意思，换种说法，结果可能明显不同。这既是机会（提示词优化能带来真实收益），也是脆弱性（用户换个问法就得不到答案）。</p>
+<p><strong>能力不均衡</strong>。它在语言理解、格式转换、总结改写方面很强；在多步推理、精确计算、时间与数量的把握上明显弱一些；在需要专业判断的边缘案例上，表现不可预测。</p>
+<p><strong>成本与长度成正比</strong>。输入和输出的长度直接决定花费和响应时间。一个把整份两百页手册塞进去的方案，在Demo阶段跑得通，一旦进入生产环境就会面临巨额账单。</p>
+<h4 id="选型维度"><a href="#选型维度" class="headerlink" title="选型维度"></a>选型维度</h4><p>客户经常问“你们用的是<strong>哪个模型？</strong>”，仿佛模型名字决定了一切。实际的选型要看五个维度，而且它们互相牵制。</p>
+<p><strong>能力</strong>。够用就好。绝大多数场景不需要最强的模型——文档字段抽取、知识问答、内容分类这类任务，中等能力的模型加上好的提示词和检索就够。</p>
+<p><strong>成本</strong>。按调用量算，而不是按订阅算。要估算的是“每处理一单花多少钱”，然后乘以日均单量再乘以365。</p>
+<p><strong>延迟</strong>。用户能忍受多久。嵌在实时工作流里的功能，响应时间超过五秒，用户就会失去耐心；后台批处理的任务，跑一小时也无所谓。这个维度直接影响能不能用大模型、要不要做流式输出。</p>
+<p><strong>部署方式</strong>。公有云API、专有云、完全私有化。这在国内往往不是技术选择，而是合规选择。</p>
+<p><strong>合规</strong>。模型服务商的资质、数据处理方式、内容安全能力、是否满足客户所在行业的监管要求。把合规问题提前到第一周问清楚，可以避免后期推翻重来，是成本最低的做法。</p>
+<h2 id="提示词：把业务写成文字"><a href="#提示词：把业务写成文字" class="headerlink" title="提示词：把业务写成文字"></a>提示词：把业务写成文字</h2><p>提示词一度被“神秘化”，但实质相当朴素：把一个业务任务的要求、边界和标准，用文字完整、无歧义地写出来。</p>
+<p>FDE写的提示词往往比纯技术人员更好，因为提示词的质量取决于<strong>对业务的理解</strong>，而不是对模型的了解。</p>
+<h4 id="组成部分"><a href="#组成部分" class="headerlink" title="组成部分"></a>组成部分</h4><p><strong>角色</strong>：告诉模型它的身份和立场，用于限定答复的口吻和用词。</p>
+<p><strong>任务</strong>：说清要做什么。</p>
+<p><strong>上下文</strong>：背景信息、专业规则、企业约定。</p>
+<p><strong>约束</strong>：不能做什么，遇到什么情况该怎么办。</p>
+<p><strong>输出格式</strong>：明确到字段名和类型。企业应用几乎都需要结构化输出。</p>
+<p><strong>示例</strong>：一到三个输入和输出的例子。这是提升效果最有效的手段之一。</p>
+<p><strong>兜底</strong>：不确定时怎么办。标记出来，不要猜。</p>
+<h4 id="被高估的行为"><a href="#被高估的行为" class="headerlink" title="被高估的行为"></a>被高估的行为</h4><p>有一些做法经常使用，但被高估：</p>
+<p><strong>情绪化措辞</strong>（“这非常重要，请务必认真”这类话，收益甚微）；</p>
+<p><strong>堆砌头衔</strong>（“你是世界顶级的保险专家”不会让模型变得更懂保险）；</p>
+<p><strong>无节制地加规则</strong>（规则越多，模型的遵循率越低，超过一定长度后，新加的规则可能被忽略）。</p>
+<p>有一条经验值得记住：当提示词过长，问题的重点就变成<strong>任务拆分</strong>。把复杂任务拆成两三个简单任务，效果往往好得多。</p>
+<h2 id="RAG：用企业的知识思考"><a href="#RAG：用企业的知识思考" class="headerlink" title="RAG：用企业的知识思考"></a>RAG：用企业的知识思考</h2><p>企业的核心资产<strong>是文档，不是模型</strong>。</p>
+<p>制度、手册、案例、合同——一家运转了二十年的企业，最有价值的东西大多沉淀在这些文件里。而通用大模型对这些一无所知。</p>
+<p>检索增强生成（业内简称RAG）解决的就是这个问题。</p>
+<p>用户提问时，系统先从企业的文档库里找出最相关的几段内容，然后连同问题一起交给模型，模型不需要“记住”它们，只需要在拿到材料后组织答案。</p>
+<h4 id="RAG的痛点"><a href="#RAG的痛点" class="headerlink" title="RAG的痛点"></a>RAG的痛点</h4><p>实践中最痛苦的是<strong>文档解析</strong>。</p>
+<p>企业文档的真实状态远比想象中糟糕：二十年前的扫描件、Word转成的PDF、带合并单元格的复杂表格、盖着红章的文件、Excel里藏着的批注、PPT里的文字截图。一份看起来正常的PDF，解析出来可能是乱码或者顺序错乱的碎片。</p>
+<p>一种比较好的做法是在项目早期就做一次文档摸底：随机抽取五十份客户的真实文档跑一遍解析，看看有多少份能正确转出文字。这个比例决定了项目的技术难度，也决定了要不要提前准备文字识别、表格专用解析等额外手段。在撰写方案之前做这件事，能避免大量后期返工。</p>
+<p>有一个容易被忽略的优化点是<strong>查询改写</strong>：用户输入的问题往往简短、口语化、带指代（“上次说的那个标准是多少”），直接拿去检索效果差。在检索前先让模型把问题改写得更完整、更接近文档用语，命中率会有明显提升。</p>
+
+      
+    </div>
+    <div class="article-footer">
+      <blockquote class="mt-2x">
+  <ul class="post-copyright list-unstyled">
+    
+    <li class="post-copyright-link hidden-xs">
+      <strong>本文链接：</strong>
+      <a href="https://ideazhao.com/2026/12/30/fde_five/" title="FDE实战：你要懂哪些技术？（上）" target="_blank" rel="external">https://ideazhao.com/2026/12/30/fde_five/</a>
+    </li>
+    
+    <li class="post-copyright-license">
+      <strong>版权声明： </strong> 本博客所有文章除特别声明外，均采用 <a href="http://creativecommons.org/licenses/by/4.0/deed.zh" target="_blank" rel="external">CC BY 4.0 CN协议</a> 许可协议。转载请注明出处！
+    </li>
+  </ul>
+</blockquote>
+
+
+<div class="panel panel-default panel-badger">
+  <div class="panel-body">
+    <figure class="media">
+      <div class="media-left">
+        <a href="https://github.com/ideazhao" target="_blank" class="img-burn thumb-sm visible-lg">
+          <img src="/images/idea.png" class="img-rounded w-full" alt="">
+        </a>
+      </div>
+      <div class="media-body">
+        <h3 class="media-heading"><a href="https://github.com/ideazhao" target="_blank"><span class="text-dark">灵感_idea</span><small class="ml-1x">Web Developer &amp; Designer</small></a></h3>
+        <div>反复，是最好的精进法宝。勇于尝试，才能拥有向上的人生。常年码字，海量阅读，热爱编程，健身达人。</div>
+      </div>
+    </figure>
+  </div>
+</div>
+
+
+    </div>
+  </article>
+  
+    
+  <section id="comments">
+  	
+      <div id="tcomment"></div>
+      
+        <p class="text-muted" style="margin-top:1em;">Twikoo 已启用，请在主题配置中填写 <code>comment.twikoo.envId</code>。</p>
+      
+    
+  </section>
+
+
+  
+</div>
+
+  <nav class="bar bar-footer clearfix" data-stick-bottom>
+  <div class="bar-inner">
+  
+  <ul class="pager pull-left">
+    
+    
+    <li class="next">
+      <a href="/2026/12/21/fde_four/" title="FDE实战：一个项目怎样落地？"><span>Older&nbsp;&nbsp;</span><i class="icon icon-angle-right" aria-hidden="true"></i></a>
+    </li>
+    
+    
+    <li class="toggle-toc">
+      <a class="toggle-btn " data-toggle="collapse" href="#collapseToc" aria-expanded="false" title="Catalogue" role="button">    <span>[&nbsp;</span><span>Catalogue</span>
+        <i class="text-collapsed icon icon-anchor"></i>
+        <i class="text-in icon icon-close"></i>
+        <span>]</span>
+      </a>
+    </li>
+    
+  </ul>
+  
+  
+  <!-- Button trigger modal -->
+  <button type="button" class="btn btn-fancy btn-donate pop-onhover bg-gradient-warning" data-toggle="modal" data-target="#donateModal"><span>$</span></button>
+  <!-- <div class="wave-icon wave-icon-danger btn-donate" data-toggle="modal" data-target="#donateModal">
+    <div class="wave-circle"><span class="icon"><i class="icon icon-bill"></i></span></div>
+  </div> -->
+  
+  
+  <div class="bar-right">
+    
+    <div class="share-component" data-sites="weibo,qq,wechat," data-mobile-sites="weibo,qq,qzone"></div>
+    
+  </div>
+  </div>
+</nav>
+  
+<!-- Modal -->
+<div class="modal modal-center modal-small modal-xs-full fade" id="donateModal" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content donate">
+      <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+      <div class="modal-body">
+        <div class="donate-box">
+          <div class="donate-head">
+            <p>Maybe you could buy me a cup of coffee.</p>
+          </div>
+          <div class="tab-content">
+            <div role="tabpanel" class="tab-pane fade active in" id="alipay">
+              <div class="donate-payimg">
+                <img src="/images/donate/ali-pay.jpeg" alt="Scan Qrcode" title="Scan" />
+              </div>
+              <p class="text-muted mv">Scan this qrcode</p>
+              <p class="text-grey">Open alipay app scan this qrcode, buy me a coffee!</p>
+            </div>
+            <div role="tabpanel" class="tab-pane fade" id="wechatpay">
+              <div class="donate-payimg">
+                <img src="/images/donate/wechat-pay.jpg" alt="Scan Qrcode" title="Scan" />
+              </div>
+              <p class="text-muted mv">Scan this qrcode</p>
+              <p class="text-grey">Open wechat app scan this qrcode, buy me a coffee!</p>
+            </div>
+          </div>
+          <div class="donate-footer">
+            <ul class="nav nav-tabs nav-justified" role="tablist">
+              <li role="presentation" class="active">
+                <a href="#alipay" id="alipay-tab" role="tab" data-toggle="tab" aria-controls="alipay" aria-expanded="true"><i class="icon icon-alipay"></i> alipay</a>
+              </li>
+              <li role="presentation" class="">
+                <a href="#wechatpay" role="tab" id="wechatpay-tab" data-toggle="tab" aria-controls="wechatpay" aria-expanded="false"><i class="icon icon-wepay"></i> wechat payment</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+</main>
+
+  <footer class="footer" itemscope itemtype="http://schema.org/WPFooter">
+	
+	
+    <ul class="social-links">
+    	
+        <li><a href="https://github.com/ideazhao" target="_blank" title="Github" data-toggle=tooltip data-placement=top><i class="icon icon-github"></i></a></li>
+        
+        <li><a href="http://weibo.com/ideazhao" target="_blank" title="Weibo" data-toggle=tooltip data-placement=top><i class="icon icon-weibo"></i></a></li>
+        
+        <li><a href="/atom.xml" target="_blank" title="Rss" data-toggle=tooltip data-placement=top><i class="icon icon-rss"></i></a></li>
+        
+    </ul>
+
+    <div class="copyright">
+    	
+        <div class="publishby">
+        	Theme by <a href="https://github.com/cofess" target="_blank"> cofess </a>base on <a href="https://github.com/cofess/hexo-theme-pure" target="_blank">pure</a>.
+        </div>
+    </div>
+</footer>
+  <script src="//cdn.jsdelivr.net/npm/jquery@1.12.4/dist/jquery.min.js"></script>
+<script>
+window.jQuery || document.write('<script src="js/jquery.min.js"><\/script>')
+</script>
+<script src="/js/plugin.min.js"></script>
+<script src="/js/application.js"></script>
+
+    <script>
+(function (window) {
+    var INSIGHT_CONFIG = {
+        TRANSLATION: {
+            POSTS: 'Posts',
+            PAGES: 'Pages',
+            CATEGORIES: 'Categories',
+            TAGS: 'Tags',
+            UNTITLED: '(Untitled)',
+        },
+        ROOT_URL: '/',
+        CONTENT_URL: '/content.json',
+    };
+    window.INSIGHT_CONFIG = INSIGHT_CONFIG;
+})(window);
+</script>
+<script src="/js/insight.js"></script>
+
+
+
+
+
+   
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+
+   
+    
+  
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

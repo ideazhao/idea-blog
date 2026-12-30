@@ -6,7 +6,7 @@
   <link href="/atom.xml" rel="self"/>
   
   <link href="https://ideazhao.com/"/>
-  <updated>2026-12-21T11:07:11.070Z</updated>
+  <updated>2026-12-30T10:46:27.289Z</updated>
   <id>https://ideazhao.com/</id>
   
   <author>
@@ -15,6 +15,34 @@
   </author>
   
   <generator uri="http://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>FDE实战：你要懂哪些技术？（上）</title>
+    <link href="https://ideazhao.com/2026/12/30/fde_five/"/>
+    <id>https://ideazhao.com/2026/12/30/fde_five/</id>
+    <published>2026-12-29T16:00:00.000Z</published>
+    <updated>2026-12-30T10:46:27.289Z</updated>
+    
+    <content type="html"><![CDATA[<blockquote><p>不需要深入理解，只需“够用”。</p></blockquote><p>要做好FDE，你要懂得怎么把<strong>AI的能力</strong>和<strong>业务目标</strong>相结合，做到这一点，就需要对模型的相关工作机制有足够了解。</p><p>因涉及内容较多，分上、下两部分。</p><h2 id="模型选型"><a href="#模型选型" class="headerlink" title="模型选型"></a>模型选型</h2><p>要做好选型，得知道大模型在做什么，但作为一名FDE，不需要过于深入，只需“够用”。</p><p>够用的理解是：大模型是一台在海量文本上训练出来的、概率性的<strong>续写机器</strong>。</p><p>给大模型一段文字，它会推测接下来最可能出现的内容，不是“<strong>查找</strong>”，也不是“<strong>思考</strong>”，而是在做一件类似“<strong>补全</strong>”的事。这能解释很多现象。</p><h4 id="典型表现"><a href="#典型表现" class="headerlink" title="典型表现"></a>典型表现</h4><p><strong>胡说八道</strong>。因为它的目标是生成看起来合理的续写，而不是生成正确的内容。这个特性在业内叫幻觉。与其说是缺陷，不如说是这套机制的必然。</p><p>擅长<strong>写作、总结、改写</strong>，不擅长精确计算和查证。前者本质上是文本的重新组织，而后者需要确定性的查找和运算。</p><p><strong>资料越多、越相关</strong>，答案质量越高。因为它根据前文续写，前文里有正确答案时，续写出正确内容的概率就大。这就是检索增强生成的全部道理。</p><h4 id="六个特性"><a href="#六个特性" class="headerlink" title="六个特性"></a>六个特性</h4><p><strong>概率性</strong>。同样的问题问两次，答案可能不一样。应对方式是降低随机性参数、固定提示词、对关键场景做多次采样取一致结果。</p><p><strong>上下文依赖</strong>。它只能看到你这一次给它的内容。资料给得全，答案就好；资料里没有的，它会编。</p><p><strong>无状态</strong>。它不记得上一次对话。所谓多轮对话，是把之前的内容重新发给它一遍。这意味着对话越长，成本越高，而且超过一定长度后早期内容会被挤掉。</p><p><strong>对表述敏感</strong>。同一个意思，换种说法，结果可能明显不同。这既是机会（提示词优化能带来真实收益），也是脆弱性（用户换个问法就得不到答案）。</p><p><strong>能力不均衡</strong>。它在语言理解、格式转换、总结改写方面很强；在多步推理、精确计算、时间与数量的把握上明显弱一些；在需要专业判断的边缘案例上，表现不可预测。</p><p><strong>成本与长度成正比</strong>。输入和输出的长度直接决定花费和响应时间。一个把整份两百页手册塞进去的方案，在Demo阶段跑得通，一旦进入生产环境就会面临巨额账单。</p><h4 id="选型维度"><a href="#选型维度" class="headerlink" title="选型维度"></a>选型维度</h4><p>客户经常问“你们用的是<strong>哪个模型？</strong>”，仿佛模型名字决定了一切。实际的选型要看五个维度，而且它们互相牵制。</p><p><strong>能力</strong>。够用就好。绝大多数场景不需要最强的模型——文档字段抽取、知识问答、内容分类这类任务，中等能力的模型加上好的提示词和检索就够。</p><p><strong>成本</strong>。按调用量算，而不是按订阅算。要估算的是“每处理一单花多少钱”，然后乘以日均单量再乘以365。</p><p><strong>延迟</strong>。用户能忍受多久。嵌在实时工作流里的功能，响应时间超过五秒，用户就会失去耐心；后台批处理的任务，跑一小时也无所谓。这个维度直接影响能不能用大模型、要不要做流式输出。</p><p><strong>部署方式</strong>。公有云API、专有云、完全私有化。这在国内往往不是技术选择，而是合规选择。</p><p><strong>合规</strong>。模型服务商的资质、数据处理方式、内容安全能力、是否满足客户所在行业的监管要求。把合规问题提前到第一周问清楚，可以避免后期推翻重来，是成本最低的做法。</p><h2 id="提示词：把业务写成文字"><a href="#提示词：把业务写成文字" class="headerlink" title="提示词：把业务写成文字"></a>提示词：把业务写成文字</h2><p>提示词一度被“神秘化”，但实质相当朴素：把一个业务任务的要求、边界和标准，用文字完整、无歧义地写出来。</p><p>FDE写的提示词往往比纯技术人员更好，因为提示词的质量取决于<strong>对业务的理解</strong>，而不是对模型的了解。</p><h4 id="组成部分"><a href="#组成部分" class="headerlink" title="组成部分"></a>组成部分</h4><p><strong>角色</strong>：告诉模型它的身份和立场，用于限定答复的口吻和用词。</p><p><strong>任务</strong>：说清要做什么。</p><p><strong>上下文</strong>：背景信息、专业规则、企业约定。</p><p><strong>约束</strong>：不能做什么，遇到什么情况该怎么办。</p><p><strong>输出格式</strong>：明确到字段名和类型。企业应用几乎都需要结构化输出。</p><p><strong>示例</strong>：一到三个输入和输出的例子。这是提升效果最有效的手段之一。</p><p><strong>兜底</strong>：不确定时怎么办。标记出来，不要猜。</p><h4 id="被高估的行为"><a href="#被高估的行为" class="headerlink" title="被高估的行为"></a>被高估的行为</h4><p>有一些做法经常使用，但被高估：</p><p><strong>情绪化措辞</strong>（“这非常重要，请务必认真”这类话，收益甚微）；</p><p><strong>堆砌头衔</strong>（“你是世界顶级的保险专家”不会让模型变得更懂保险）；</p><p><strong>无节制地加规则</strong>（规则越多，模型的遵循率越低，超过一定长度后，新加的规则可能被忽略）。</p><p>有一条经验值得记住：当提示词过长，问题的重点就变成<strong>任务拆分</strong>。把复杂任务拆成两三个简单任务，效果往往好得多。</p><h2 id="RAG：用企业的知识思考"><a href="#RAG：用企业的知识思考" class="headerlink" title="RAG：用企业的知识思考"></a>RAG：用企业的知识思考</h2><p>企业的核心资产<strong>是文档，不是模型</strong>。</p><p>制度、手册、案例、合同——一家运转了二十年的企业，最有价值的东西大多沉淀在这些文件里。而通用大模型对这些一无所知。</p><p>检索增强生成（业内简称RAG）解决的就是这个问题。</p><p>用户提问时，系统先从企业的文档库里找出最相关的几段内容，然后连同问题一起交给模型，模型不需要“记住”它们，只需要在拿到材料后组织答案。</p><h4 id="RAG的痛点"><a href="#RAG的痛点" class="headerlink" title="RAG的痛点"></a>RAG的痛点</h4><p>实践中最痛苦的是<strong>文档解析</strong>。</p><p>企业文档的真实状态远比想象中糟糕：二十年前的扫描件、Word转成的PDF、带合并单元格的复杂表格、盖着红章的文件、Excel里藏着的批注、PPT里的文字截图。一份看起来正常的PDF，解析出来可能是乱码或者顺序错乱的碎片。</p><p>一种比较好的做法是在项目早期就做一次文档摸底：随机抽取五十份客户的真实文档跑一遍解析，看看有多少份能正确转出文字。这个比例决定了项目的技术难度，也决定了要不要提前准备文字识别、表格专用解析等额外手段。在撰写方案之前做这件事，能避免大量后期返工。</p><p>有一个容易被忽略的优化点是<strong>查询改写</strong>：用户输入的问题往往简短、口语化、带指代（“上次说的那个标准是多少”），直接拿去检索效果差。在检索前先让模型把问题改写得更完整、更接近文档用语，命中率会有明显提升。</p>]]></content>
+    
+    <summary type="html">
+    
+      
+      
+        &lt;blockquote&gt;
+&lt;p&gt;不需要深入理解，只需“够用”。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;要做好FDE，你要懂得怎么把&lt;strong&gt;AI的能力&lt;/strong&gt;和&lt;strong&gt;业务目标&lt;/strong&gt;相结合，做到这一点，就需要对模型的相关工作机制有足够了解。
+      
+    
+    </summary>
+    
+      <category term="说书匠" scheme="https://ideazhao.com/categories/%E8%AF%B4%E4%B9%A6%E5%8C%A0/"/>
+    
+    
+      <category term="书籍" scheme="https://ideazhao.com/tags/%E4%B9%A6%E7%B1%8D/"/>
+    
+  </entry>
   
   <entry>
     <title>FDE实战：一个项目怎样落地？</title>
@@ -559,35 +587,6 @@
 &lt;p&gt;本系列来自上海交通大学硕士，华为高级算法工程师 &lt;strong&gt;靳宇栋&lt;/strong&gt; 的 &lt;strong&gt;《Hello，算法》&lt;/strong&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;常
-      
-    
-    </summary>
-    
-      <category term="说书匠" scheme="https://ideazhao.com/categories/%E8%AF%B4%E4%B9%A6%E5%8C%A0/"/>
-    
-    
-      <category term="书籍" scheme="https://ideazhao.com/tags/%E4%B9%A6%E7%B1%8D/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Hello 算法：众里寻她千“百度”</title>
-    <link href="https://ideazhao.com/2026/03/01/hello_algo_four/"/>
-    <id>https://ideazhao.com/2026/03/01/hello_algo_four/</id>
-    <published>2026-02-28T16:00:00.000Z</published>
-    <updated>2026-09-06T13:33:18.888Z</updated>
-    
-    <content type="html"><![CDATA[<blockquote><p>每个系列一本前端好书，帮你轻松学重点。</p><p>本系列来自上海交通大学硕士，华为高级算法工程师 <strong>靳宇栋</strong> 的 <strong>《Hello，算法》</strong></p></blockquote><p>众里寻他千百度，深度遍历二叉树。</p><p>踏破铁鞋无觅处，广度优先无向图。</p><p>—— 《七言绝句》灵感~</p><p>话题向下展开之前，先聊个我们都玩过的游戏：<strong>猜数字</strong>。</p><p>一方出数字，另一方猜。猜的时候，我们希望对方不只是给一个“对”或“错”的结果，而是能给出答案的相对大小，这样就可以通过逐步缩小范围来更快定位到最终答案。</p><p>这其实就是一个有关<strong>搜索</strong>的典型案例。</p><h2 id="何为“搜索”"><a href="#何为“搜索”" class="headerlink" title="何为“搜索”"></a>何为“搜索”</h2><p>这是个不太需要解释的东西，百度搜索，业务数据搜索，不论是精准搜索，还是范围搜索，在日常需求中都十分常见。</p><p>搜索的过程是在数据结构中找到一个或一组满足特定条件的元素。</p><p>根据实现思路分为以下两类。</p><ul><li>遍历定位，如数组、链表、树和图的遍历等。</li><li>利用数据结构或数据包含的先验信息，高效查找，如二分查找、哈希查找和二叉搜索树查找等。</li></ul><p>猜数字采用的就是“二分查找”法，我们先来认识一下它。</p><h2 id="二分查找"><a href="#二分查找" class="headerlink" title="二分查找"></a>二分查找</h2><p>二分查找是一种基于分治策略的高效搜索算法。<strong>它利用数据的有序性，每轮缩小一半搜索范围</strong>，直至找到目标元素，或搜索区间为空。</p><p>通过一道题感受一下：</p><blockquote><p>给定一个长度为 n 的数组 <code>nums</code> ，从小到大排列，且不重复，查找并返回元素 <code>target</code> 在该数组中的索引，若数组不包含该元素，则返回 -1。</p></blockquote><p><img src="https://p6-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/ba47c09d2a464c2c98f84a369f22aa1a~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg54G15oSfX19pZGVh:q75.awebp?rk3s=f64ab15b&amp;x-expires=1789297877&amp;x-signature=RnzUKLa8uTX13HoizqRk9lzsnG0%3D" alt="6f97b261bdfc030c95deec4b34551bc2.jpg"></p><p>解题思路：</p><p>1、拟定初始索引区间</p><p>2、计算中点索引</p><p>3、比较目标值与中点值的相对大小，决定下一步是向前算，还是向后算</p><p>4、重复以上3步</p><p>代码实现：</p><figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/* 二分查找（双闭区间） */</span></span><br><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">binarySearch</span>(<span class="params">nums, target</span>) </span>&#123;</span><br><span class="line">    <span class="comment">// 初始化双闭区间 [0, n-1] ，即 i, j 分别指向数组首元素、尾元素</span></span><br><span class="line">    <span class="keyword">let</span> i = <span class="number">0</span>,</span><br><span class="line">        j = nums.length - <span class="number">1</span>;</span><br><span class="line">    <span class="comment">// 循环，当搜索区间为空时跳出（当 i &gt; j 时为空）</span></span><br><span class="line">    <span class="keyword">while</span> (i &lt;= j) &#123;</span><br><span class="line">        <span class="comment">// 计算中点索引 m ，使用 parseInt() 向下取整</span></span><br><span class="line">        <span class="keyword">const</span> m = <span class="built_in">parseInt</span>(i + (j - i) / <span class="number">2</span>);</span><br><span class="line">        <span class="keyword">if</span> (nums[m] &lt; target)</span><br><span class="line">            <span class="comment">// 此情况说明 target 在区间 [m+1, j] 中</span></span><br><span class="line">            i = m + <span class="number">1</span>;</span><br><span class="line">        <span class="keyword">else</span> <span class="keyword">if</span> (nums[m] &gt; target)</span><br><span class="line">            <span class="comment">// 此情况说明 target 在区间 [i, m-1] 中</span></span><br><span class="line">            j = m - <span class="number">1</span>;</span><br><span class="line">        <span class="keyword">else</span> <span class="keyword">return</span> m; <span class="comment">// 找到目标元素，返回其索引</span></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="comment">// 未找到目标元素，返回 -1</span></span><br><span class="line">    <span class="keyword">return</span> <span class="number">-1</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure><p><strong>优点与局限</strong></p><p>二分查找在时间和空间方面都有较好的性能。</p><ul><li>时间效率高。当数据大小 n = 220 时，线性查找需要 220 轮循环，二分查找仅需 20 轮。</li><li>相较于需要额外空间的搜索算法，更省空间。</li></ul><p>然而，它并非适用所有情况，主要有以下原因。</p><ul><li>若数据无序，要先进行排序，得不偿失。</li><li>二分查找需要跳跃式（非连续地）访问元素，而在链表中执行跳跃式访问的效率较低，因此不适合应用在链表或基于链表实现的数据结构。</li><li>当数据量 n 较小时，线性查找需要做的操作和判断更少，反而比二分查找更快。</li></ul><p>尽管二分查找存在不足，但更为不足的是人的思维，能用上二分查找已经可以被列入“聪明”范畴了。</p><p>通常，人们下意识的选择还是暴力搜索。</p><h2 id="暴力搜索"><a href="#暴力搜索" class="headerlink" title="暴力搜索"></a>暴力搜索</h2><p>暴力搜索指通过遍历来定位目标。同样是遍历，在“线性”和“非线性”的数据结构中又有所区别。</p><p>1、<strong>线性搜索</strong></p><p>适用于数组和链表等线性结构。</p><p>它从数据结构的一端开始，逐个访问元素，直到找到目标元素，或到达另一端仍没有找到目标元素为止。</p><p>2、<strong>优先搜索</strong></p><p>适用于图和树等非线性结构，又分为“广度优先”和“深度优先”。</p><p>广度优先搜索从初始节点开始逐层搜索，由近及远地访问各个节点。</p><p>深度优先搜索从初始节点开始，沿着一条路径走到头，再回溯并尝试其他路径，直到遍历完整个数据结构。</p><p>暴力搜索的优点是简单且通用性好，无须对数据做预处理和借助额外的数据结构。</p><p>但是，此类算法的时间复杂度为<strong>O(n)</strong> ，数据量越大，性能劣化越明显。</p><h2 id="自适应搜索"><a href="#自适应搜索" class="headerlink" title="自适应搜索"></a>自适应搜索</h2><p>自适应搜索指利用数据的特有属性（例如有序性）来优化搜索过程，从而更高效地定位目标元素。</p><p>除了上面介绍的“二分查找”，自适应类型的搜索还有：</p><ul><li><strong>哈希查找</strong>：利用哈希表将搜索数据和目标数据建立为键值对映射，实现查询操作。</li><li><strong>树查找</strong>：在特定的树结构（例如二叉搜索树）中，基于比较节点值来快速排除节点，从而定位目标元素。</li></ul><p>自适应搜索的优点是效率高，时间复杂度可达到 <strong>O(logn)</strong> 甚至 <strong>O(1)</strong> 。</p><p>然而，使用这些算法往往需要对数据进行预处理。</p><p>例如，二分查找需要预先对数组进行排序，哈希查找和树查找都需要借助额外的数据结构，维护这些数据结构也需要额外的时间和空间开销。</p><p>鉴于以上，实现搜索类需求不是没有方案，而是方案很多，这就引出了方案选择的问题。</p><h2 id="方案选择"><a href="#方案选择" class="headerlink" title="方案选择"></a>方案选择</h2><p>评定算法优劣的维度通常分为：时间和空间。</p><p>但具体到实际需求，还取决于规模、性能要求、数据查询与更新频率等。</p><p>使用哪一种需要根据方案的特点来定夺，简要介绍供参考：</p><p><strong>线性搜索：</strong> 通用性较好，无须预处理，适用体量较小，更新频率较高的数据。</p><p><strong>二分查找：</strong> 数据量适中，有序，更新频率低。</p><p><strong>哈希查找：</strong> 数据量适中，对查询性能要求高的无序数据。</p><p><strong>树查找：</strong> 海量，有序，范围查找。</p><h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>搜索需求应用广泛，可能涉及的数据量级和数据结构都会不同，没有通解，做决策需要一定知识广度。</p><p>本篇只作为引子，有个大概的认识，各位在项目中落地仍要分门别类进行拓展，一起加油！~</p><p>更多好文第一时间接收，可关注公众号：“前端说书匠”</p>]]></content>
-    
-    <summary type="html">
-    
-      
-      
-        &lt;blockquote&gt;
-&lt;p&gt;每个系列一本前端好书，帮你轻松学重点。&lt;/p&gt;
-&lt;p&gt;本系列来自上海交通大学硕士，华为高级算法工程师 &lt;strong&gt;靳宇栋&lt;/strong&gt; 的 &lt;strong&gt;《Hello，算法》&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;众
       
     
     </summary>
